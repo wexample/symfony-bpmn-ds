@@ -1,6 +1,6 @@
 {
   "name": "wexample/symfony-bpmn-ds",
-  "version": "2.0.37",
+  "version": "2.0.38",
   "type": "library",
   "license": "MIT",
   "autoload": {

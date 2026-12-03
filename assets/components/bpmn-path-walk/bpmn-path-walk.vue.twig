@@ -1,6 +1,7 @@
 {%- extends '@WexampleSymfonyDesignSystemBundle/components/_abstract/vue/vue.vue.twig' -%}
 
 {%- block vue_require -%}
+    {{- vue_require(render_pass, '@WexampleSymfonyDesignSystemBundle/components/button') -}}
     {{- vue_require(render_pass, '@WexampleSymfonyDesignSystemBundle/components/tab') -}}
     {{- vue_require(render_pass, '@WexampleSymfonyDesignSystemBundle/components/timeline') -}}
 {%- endblock -%}
@@ -18,10 +19,10 @@
             <tab :items="pathTabs" :active-key="current === null ? '' : String(current)" compact @change="(key) => pick(Number(key))"></tab>
             <div v-if="path" class="toolbar toolbar--compact">
                 <div class="toolbar--group">
-                    <button type="button" class="toolbar--action" :aria-label="t('previous')" :data-tooltip="t('previous')" :disabled="isFirst" @click="previous" v-html="renderIcon('ph:bold/caret-left')"></button>
+                    <ds-button icon-only icon="ph:bold/caret-left" :label="t('previous')" :disabled="isFirst" @click="previous"></ds-button>
                     <span class="text-secondary">[[ t('step', { '%step%': step + 1, '%count%': path.steps.length }) ]]</span>
-                    <button type="button" class="toolbar--action" :aria-label="t('next')" :data-tooltip="t('next')" :disabled="isLast" @click="next" v-html="renderIcon('ph:bold/caret-right')"></button>
-                    <button type="button" class="toolbar--action" :aria-label="t('all')" :data-tooltip="t('all')" :disabled="isLast" @click="all" v-html="renderIcon('ph:bold/arrow-line-right')"></button>
+                    <ds-button icon-only icon="ph:bold/caret-right" :label="t('next')" :disabled="isLast" @click="next"></ds-button>
+                    <ds-button icon-only icon="ph:bold/arrow-line-right" :label="t('all')" :disabled="isLast" @click="all"></ds-button>
                 </div>
             </div>
         </div>

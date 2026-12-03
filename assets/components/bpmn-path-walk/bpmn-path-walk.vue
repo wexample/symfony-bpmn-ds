@@ -1,4 +1,5 @@
 <script>
+import DsButton from '@wexample/symfony-design-system/components/button/button.vue';
 import Tab from '@wexample/symfony-design-system/components/tab/tab.vue';
 import Timeline from '@wexample/symfony-design-system/components/timeline/timeline.vue';
 import AbstractEntityManipulatorVueMixin from '@wexample/symfony-design-system/js/Vue/AbstractEntityManipulatorVueMixin';
@@ -20,6 +21,7 @@ export default {
   mixins: [AbstractEntityManipulatorVueMixin],
 
   components: {
+    DsButton,
     Tab,
     Timeline
   },
@@ -114,10 +116,6 @@ export default {
   methods: {
     t(key, parameters = {}) {
       return this.trans(`${T}${key}`, parameters);
-    },
-
-    renderIcon(name) {
-      return this.app.getServiceOrFail('icon').icon(name);
     },
 
     async load() {

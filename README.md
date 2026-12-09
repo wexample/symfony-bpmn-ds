@@ -1,6 +1,6 @@
 # symfony-bpmn-ds
 
-Version: 2.0.42
+Version: 2.0.43
 
 The interface of symfony-bpmn: a process drawn, walked, its rights and its validation
 
